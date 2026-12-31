@@ -13,16 +13,16 @@ A responsive CineBox website with a PHP/PDO endpoint that records APK download r
 - `includes/database.php` — PDO MySQL connection using environment variables
 - `database/setup.sql` — MySQL table setup
 - `assets/favicon.svg` — site icon
-- `latest.json` — current version and APK download path
+- `latest.json` — current version and APK download URL
 - `apk/` — place the downloadable Android APK here
 
 ## Add or update an APK
 1. Put the release APK in `apk/`.
-2. Name it `Cinebox.apk`, or update the `apk` path in `latest.json` to match the filename.
+2. Name it `Cinebox.apk`, or update the `apk` URL in `latest.json` to match the download location.
 3. Edit `latest.json` and update `version` and optionally `releaseNote`.
 4. Deploy the updated folder.
 
-The current download URL is `/apk/Cinebox.apk`; the website button uses the `apk` value from `latest.json`.
+The website uses the `apk` value from `latest.json` as its post-submission destination. The current value is a MediaFire download page URL.
 
 ## App screenshots
 The screenshots in `assets/screenshots/` are displayed in the app gallery. When adding or replacing images, update the screenshot list in `assets/app.js` with each filename, title, and description.
@@ -31,7 +31,7 @@ The screenshots in `assets/screenshots/` are displayed in the app gallery. When 
 1. Rotate the database password if it has been shared, then use Wasmer's injected `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. No database credentials belong in the source files.
 2. Run `database/setup.sql` using the database explorer. It creates the click-count and download-request tables; it can be run again safely.
 3. Set an `ADMIN_PASSWORD` environment secret in Wasmer. Use a unique password of at least 12 characters.
-4. Deploy the site using a PHP runtime with PDO MySQL enabled. The click is recorded when the button is clicked; users then submit their name, email, and country before the APK download starts. The details are saved only after a successful database insert.
+4. Deploy the site using a PHP runtime with PDO MySQL enabled. The click is recorded when the button is clicked; users then submit their name, email, and country. After the details are successfully saved, users are redirected to the configured APK destination in `latest.json`.
 5. Visit `/admin.php` and sign in to view click totals, request totals, and the latest 100 download requests.
 
 The counter records accepted download requests, not completed APK downloads. The form tells users that their details are stored and visible to site administrators, and it requires their agreement before submission. Serve the site over HTTPS so the admin session cookie is protected.
@@ -42,7 +42,7 @@ Deploy this folder to your Wasmer application with a PHP runtime and the `pdo_my
 Static-only hosts such as a basic Cloudflare Pages upload cannot run the PHP click endpoint or admin page.
 
 ## Important before publishing
-- Keep the current APK at `apk/Cinebox.apk`, or update `latest.json` when changing its filename.
+- Keep the configured APK destination in `latest.json` current.
 - Test the download on an Android phone after deployment.
 - Confirm that your content sources and distribution rights permit the content and channels offered through the app.
 - Publish a privacy policy that explains how long download-request details are kept and how users can request their removal.

@@ -25,7 +25,6 @@ const downloadDialog=document.getElementById('downloadDialog');
 const downloadForm=document.getElementById('downloadDetailsForm');
 const downloadStatus=document.getElementById('downloadFormStatus');
 const downloadSubmit=document.getElementById('downloadSubmit');
-const thankYouDialog=document.getElementById('thankYouDialog');
 const downloadConsent=document.getElementById('downloadConsent');
 
 function recordDownloadClick(){
@@ -44,7 +43,6 @@ downloadButton.addEventListener('click',event=>{
   document.getElementById('downloadName').focus();
 });
 document.getElementById('downloadDialogClose').addEventListener('click',()=>downloadDialog.close());
-document.getElementById('thankYouClose').addEventListener('click',()=>thankYouDialog.close());
 
 downloadForm.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -66,21 +64,9 @@ downloadForm.addEventListener('submit',async event=>{
     });
     if(!response.ok) throw new Error('The download request could not be saved.');
     const resolvedDownload=new URL(apkUrl,window.location.href);
-    const downloadName=resolvedDownload.pathname.split('/').pop()||'Cinebox.apk';
-    const manualDownload=document.getElementById('manualDownload');
-    manualDownload.href=resolvedDownload.href;
-    manualDownload.download=downloadName;
     downloadDialog.close();
     downloadForm.reset();
-    thankYouDialog.showModal();
-
-    const downloadLink=document.createElement('a');
-    downloadLink.href=resolvedDownload.href;
-    downloadLink.download=downloadName;
-    downloadLink.hidden=true;
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    downloadLink.remove();
+    window.location.assign(resolvedDownload.href);
   }catch(error){
     downloadStatus.textContent='We could not save your details, so the download has not started. Please try again.';
   }finally{
