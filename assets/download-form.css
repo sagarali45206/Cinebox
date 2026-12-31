@@ -1,0 +1,139 @@
+.download-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #ffffff24;
+  border-radius: 14px;
+  color: #f5f7ff;
+  background: linear-gradient(145deg, #171c32, #0d1120);
+  box-shadow: 0 24px 90px #000b;
+}
+
+.download-dialog::backdrop {
+  background: #050711c9;
+  backdrop-filter: blur(5px);
+}
+
+.download-dialog form,
+.thank-you-content {
+  position: relative;
+  padding: 32px;
+}
+
+.download-dialog h2 {
+  margin: 13px 0 8px;
+  font: 600 32px/1.1 "Space Grotesk", sans-serif;
+  letter-spacing: -1px;
+}
+
+.dialog-intro {
+  margin: 0 0 22px;
+  color: #a0a7bb;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  color: #c7cadd;
+  background: transparent;
+  font-size: 22px;
+}
+
+.download-dialog label:not(.download-consent) {
+  display: block;
+  margin: 15px 0 7px;
+  color: #c9cde0;
+  font-size: 12px;
+}
+
+.download-dialog input:not([type="checkbox"]) {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #ffffff25;
+  border-radius: 7px;
+  outline: none;
+  color: #fff;
+  background: #0a0e1b;
+  font: 13px "DM Sans", sans-serif;
+}
+
+.download-dialog input:not([type="checkbox"]):focus {
+  border-color: #9584ff;
+  box-shadow: 0 0 0 3px #9584ff25;
+}
+
+.download-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 19px;
+  color: #a0a7bb;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.download-consent input {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  accent-color: #9584ff;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  min-height: 18px;
+  margin: 11px 0 0;
+  color: #ff9aab;
+  font-size: 11px;
+}
+
+.form-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.form-submit:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.thank-you-content .button {
+  border: 0;
+  cursor: pointer;
+}
+
+.manual-download {
+  color: #b4aaff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .download-dialog form,
+  .thank-you-content {
+    padding: 27px 22px;
+  }
+}
